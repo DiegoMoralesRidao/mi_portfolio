@@ -1,0 +1,20 @@
+FROM dmorrid/nodejs
+
+# Definir el directorio de trabajo donde está el proyecto
+WORKDIR /root/admin/node/proyecto/pportfolio
+
+# Instalar dependencias y construir el proyecto
+RUN npm install
+RUN npm run build
+
+# Copiar los archivos construidos al directorio de nginx
+RUN cp -r dist/* /var/www/html/
+
+# Volver al directorio de administración de pportfolio
+RUN mkdir -p /root/admin/pportfolio
+WORKDIR /root/admin/pportfolio
+
+COPY ./dockerfiles/pportfolio/admin/start.sh .
+RUN chmod +x /root/admin/pportfolio/start.sh
+
+ENTRYPOINT [ "./start.sh" ]

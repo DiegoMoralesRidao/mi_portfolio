@@ -1,0 +1,24 @@
+services:
+  web:
+    build:
+      context: /home/diego/mi_portfolio/docker/proyecto_react/
+      dockerfile: ./dockerfiles/nginx/dockerfile
+    container_name: ctnginx
+    ports:
+      - "${PORT_WEB}:80"
+    env_file:
+      - ./.env
+    image: dmorrid/nginx
+    volumes:
+      - ../../pproyecto/dist:/var/www/html
+      - ./logs:/root/logs
+    networks:
+      netmegacrossover:
+        ipv4_address: ${IP}
+networks:
+  netmegacrossover:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: ${SUBNET}

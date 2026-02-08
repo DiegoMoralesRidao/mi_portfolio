@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: /home/diego/mi_portfolio/docker/proyecto_react/
+      dockerfile: ./dockerfiles/pportfolio/dockerfile
+    container_name: ctportfolio
+    ports:
+      - "${PORT_WEB}:80"
+    env_file:
+      - ./.env
+    image: dmorrid/miportfolio
+    volumes:
+      - ./logs:/root/logs
+    networks:
+      netmegacrossovernode:
+        ipv4_address: ${IP}
+networks:
+  netmegacrossovernode:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: ${SUBNET}
